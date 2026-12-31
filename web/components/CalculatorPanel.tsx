@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, formatNumber } from "@/lib/api";
 import type { Formula } from "@/lib/types";
+import { BeamCurve } from "./charts";
 import { Empty, ErrorNote, Panel } from "./ui";
 
 type SolveResponse = {
@@ -219,6 +220,22 @@ export default function CalculatorPanel({ apiKey }: { apiKey: string }) {
 
             {solution ? (
               <div className="mt-5 rounded-xl border border-emerald-bright/25 bg-emerald/5 p-5">
+                {solution.formula.id === "beam-deflection-point" || solution.formula.id === "beam-deflection-udl" || solution.formula.id === "cantilever-deflection" ? (
+                  <BeamCurve
+                    kind={
+                      solution.formula.id === "beam-deflection-point"
+                        ? "ss-point"
+                        : solution.formula.id === "beam-deflection-udl"
+                          ? "ss-udl"
+                          : "cantilever"
+                    }
+                    L={Number(solution.inputs.L ?? 0)}
+                    E={Number(solution.inputs.E ?? 0)}
+                    I={Number(solution.inputs.I ?? 0)}
+                    F={Number(solution.inputs.F ?? 0)}
+                    w={Number(solution.inputs.w ?? 0)}
+                  />
+                ) : null}
                 <p className="text-xs uppercase tracking-[0.16em] text-emerald-bright">Result</p>
                 <p className="mono mt-2 text-3xl text-pearl">{solution.result.display}</p>
                 <p className="mono mt-1 text-xs text-pearl-dim">

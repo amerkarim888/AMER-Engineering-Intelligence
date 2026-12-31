@@ -60,6 +60,21 @@ async function shot(send, name, { width = 1440, height = 900, full = true } = {}
     deviceScaleFactor: 1,
     mobile: width < 600,
   });
+  const timing = await evaluate(
+    send,
+    `(() => {
+      const n = performance.getEntriesByType('navigation')[0];
+      const res = performance.getEntriesByType('resource');
+      const bytes = res.reduce((sum, r) => sum + (r.transferSize || 0), 0);
+      return {
+        dcl: n ? Math.round(n.domContentLoadedEventEnd) : null,
+        load: n ? Math.round(n.loadEventEnd) : null,
+        resources: res.length,
+        transferredKB: Math.round(bytes / 1024),
+      };
+    })()`,
+  );
+  console.log(`perf ${name}:`, JSON.stringify(timing));
   await sleep(400);
   const { data } = await send("Page.captureScreenshot", {
     format: "png",

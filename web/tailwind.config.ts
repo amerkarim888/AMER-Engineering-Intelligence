@@ -5,7 +5,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: { DEFAULT: "#05070a", 800: "#0a0f14", 700: "#101820" },
+        ink: { DEFAULT: "#08070b", 2: "#0f0c14", 3: "#17121d" },
+        wine: { DEFAULT: "#6e2038", deep: "#4c1526", bright: "#a63a56" },
+        obsidian: { DEFAULT: "#08070b", 800: "#0f0c14", 700: "#17121d" },
         emerald: { DEFAULT: "#10b981", bright: "#34d399", deep: "#047857" },
         pearl: { DEFAULT: "#f4f7f5", dim: "#b9c6bf" },
       },
