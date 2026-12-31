@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Riverside Pump Station — Design Basis (Demo)</title>
+<style>
+body{font-family:Georgia,serif;max-width:760px;margin:40px auto;line-height:1.5;color:#111}
+h1{font-size:24px} h2{font-size:17px;margin-top:26px;border-bottom:1px solid #ccc;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0} td,th{border:1px solid #bbb;padding:6px;font-size:13px;text-align:left}
+.small{font-size:12px;color:#555}
+</style></head><body>
+<h1>Riverside Pump Station Upgrade</h1>
+<p class="small">Synthetic demonstration document created for the AMER Engineering Intelligence demo dataset. Not a real project.</p>
+
+<h2>1. Scope</h2>
+<p>This design basis covers the hydraulic and structural checks for the retrofit of the Riverside pump station, including duty pump selection, suction and discharge pipework, and the concrete plinth supporting the pump set.</p>
+
+<h2>2. Design Conditions</h2>
+<table>
+<tr><th>Parameter</th><th>Value</th><th>Basis</th></tr>
+<tr><td>Design flow</td><td>180 L/s</td><td>Peak dry-weather flow plus 15 percent infiltration</td></tr>
+<tr><td>Total head</td><td>42 m</td><td>Static lift 28 m plus friction and minor losses</td></tr>
+<tr><td>Duty pumps</td><td>2 duty + 1 standby</td><td>N+1 redundancy</td></tr>
+<tr><td>Suction line</td><td>DN300</td><td>Velocity below 1.5 m/s</td></tr>
+<tr><td>Discharge line</td><td>DN250</td><td>Velocity below 2.5 m/s</td></tr>
+</table>
+
+<h2>3. Hydraulic Checks</h2>
+<p>Friction head loss is calculated with the Darcy-Weisbach equation. For DN250 ductile iron at 180 L/s the mean velocity is 3.67 m/s, which exceeds the 2.5 m/s target and must be reviewed. Reynolds number at 15 degrees Celsius is approximately 9.2e5, so the flow is turbulent and the Colebrook-White friction factor applies.</p>
+<p>Pump shaft power at the design point is 103 kW with a wire-to-water efficiency of 0.72. Motor selected: 110 kW, 400 V, three-phase, 50 Hz, power factor 0.86.</p>
+<p>Reference standards: ISO 9906 (pump acceptance tests), ASME B31.3 (process piping), IEC 60034 (rotating electrical machines).</p>
+
+<h2>4. Structural Checks</h2>
+<p>The pump plinth is 4.2 m by 3.1 m and 0.45 m thick, founded on dense sand. Concrete grade C30/37 to ACI 318 with reinforcement to ASTM A615 grade 60. Allowable soil bearing pressure is assumed as 150 kPa and is to be confirmed by a plate load test.</p>
+<p>Anchor bolts are designed for the pump break-out torque. Vibration isolation pads are specified to limit transmitted vibration to 2 mm/s RMS.</p>
+
+<h2>5. Open Items</h2>
+<ul>
+<li>Soil bearing capacity: TBD pending geotechnical report.</li>
+<li>Discharge velocity exceeds the target: to be confirmed after pipe size review.</li>
+<li>Standby pump control philosophy: pending client approval.</li>
+</ul>
+
+<h2>6. Deliverables</h2>
+<p>Hydraulic calculation sheet, structural calculation report, equipment datasheets, and as-built drawings.</p>
+</body></html>
