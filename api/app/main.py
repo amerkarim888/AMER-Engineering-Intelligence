@@ -234,7 +234,7 @@ def calculator_solve(payload: CalcRequest, user: dict = Depends(require("viewer"
         "formula": assistant_service._formula_dict(formula),
         "target": payload.target,
         "result": {"value": solved["value"], "unit": solved["unit"], "display": solved["display"]},
-        "inputs": payload.inputs,
+        "inputs": canonical,
         "source": formula.source,
         "assumptions": list(formula.assumptions),
     }

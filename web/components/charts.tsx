@@ -45,7 +45,7 @@ export function BeamCurve({
   const padX = 34;
   const padY = 34;
   const sx = (x: number) => padX + (x / L) * (W - 2 * padX);
-  const sy = (y: number) => H / 2 + (peak > 0 ? (y / peak) * (H / 2 - padY) : 0);
+  const sy = (y: number) => H / 2 - (peak > 0 ? (y / peak) * (H / 2 - padY) : 0);
   const path = points.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join(" ");
   const mid = points[Math.floor(points.length / 2)];
   const peakMm = peak * 1000;
